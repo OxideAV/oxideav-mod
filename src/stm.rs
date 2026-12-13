@@ -247,7 +247,7 @@ impl StmCell {
 }
 
 /// Semantic interpretation of the STM note byte, in the tracker's own
-/// terms (`TECH.DOC` "Special [BYTE0] contents").
+/// terms (`TECH.DOC` "Special \[BYTE0\] contents").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum StmNoteKind {
     Note {

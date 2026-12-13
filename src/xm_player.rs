@@ -346,11 +346,11 @@ pub struct XmChannel {
     pub pan_slide_mem: u8,
     /// Tremolo waveform 0..=3 (0 sine, 1 ramp-down, 2 square, 3 random)
     /// per FT2; bit 2 = retrigger-on-new-note. Default 0 (sine, retrig).
-    /// The shape is honoured by [`waveform_lfo`]; bit 2 gates the
+    /// The shape is honoured by `waveform_lfo`; bit 2 gates the
     /// position reset at note-on.
     pub trem_waveform: u8,
     /// Vibrato waveform; same bit layout as `trem_waveform`. The shape is
-    /// honoured by [`waveform_lfo`] (sine / downward saw / square /
+    /// honoured by `waveform_lfo` (sine / downward saw / square /
     /// random→sine); bit 2 gates the position reset at note-on.
     pub vib_waveform: u8,
     /// Glissando control (E3x): when on, tone-porta (3xy / 5xy / vol-col

@@ -28,7 +28,7 @@
 //! and the concrete tick-level semantics described in
 //! `docs/audio/trackers/mod/FireLight-MOD-Player-Tutorial.txt` §5. All
 //! 16 base effect slots (0..F) plus the 16 Exy sub-commands are wired —
-//! see [`apply_tick0_effect`] / [`apply_tickn_effect`] for the dispatch
+//! see `apply_tick0_effect` / `apply_tickn_effect` for the dispatch
 //! tables and the module doc-comment's coverage matrix.
 
 use crate::header::{ModHeader, PATTERN_ROWS};
@@ -466,7 +466,7 @@ pub fn parse_patterns(header: &ModHeader, bytes: &[u8]) -> Vec<Pattern> {
 /// `multimedia-cx-protracker.html` §4xy:
 /// - low bits 0..=1 pick the shape (0 sine, 1 downwards-saw, 2 square,
 ///   3 random — random has no documented PRNG so it reuses the sine
-///   table). The shape is realised by [`lfo_waveform`] over the full
+///   table). The shape is realised by `lfo_waveform` over the full
 ///   64-step cycle.
 /// - bit 2 (value 4/5/6/7) disables retrigger on new notes.
 #[derive(Clone, Copy, Debug, Default)]

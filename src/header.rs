@@ -660,7 +660,7 @@ fn channels_from_signature(sig: &[u8; 4]) -> Result<u8> {
 }
 
 /// True when `sig` is a recognised offset-1080 MOD format tag, i.e.
-/// when [`channels_from_signature`] would resolve it to a channel count.
+/// when `channels_from_signature` would resolve it to a channel count.
 /// The container probe uses this so probe acceptance and parser
 /// acceptance stay in lockstep — the tag catalogue lives in exactly one
 /// place. Tags whose digits fall outside the documented 10..=32 range

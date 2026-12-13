@@ -6,10 +6,10 @@
 //!
 //! Two output modes are available:
 //!
-//! - [`ModDecoder`] (codec id [`crate::CODEC_ID_STR`] = `"mod"`) produces
+//! - `ModDecoder` (codec id [`crate::CODEC_ID_STR`] = `"mod"`) produces
 //!   mixed stereo S16 interleaved PCM. One `AudioFrame` every
 //!   `CHUNK_FRAMES` samples.
-//! - [`ModPlanarDecoder`] (codec id [`crate::CODEC_ID_PLANAR_STR`] =
+//! - `ModPlanarDecoder` (codec id [`crate::CODEC_ID_PLANAR_STR`] =
 //!   `"mod_planar"`) produces one planar `AudioFrame` per tick, with one
 //!   S16P plane per MOD tracker channel. Downstream consumers that want
 //!   to mix / pan / analyse channels independently (DAWs, visualizers,

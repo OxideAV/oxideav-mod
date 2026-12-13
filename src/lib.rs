@@ -139,7 +139,7 @@ pub fn register_containers(reg: &mut ContainerRegistry) {
 /// Unified entry point: install every codec and container provided by
 /// `oxideav-mod` into a [`RuntimeContext`].
 ///
-/// Also wired into [`oxideav_meta::register_all`] via the
+/// Also wired into `oxideav_meta::register_all` via the
 /// [`oxideav_core::register!`] macro below. The
 /// short-name `amiga_mod` matches the umbrella's existing trace name
 /// from the #502 sweep.
