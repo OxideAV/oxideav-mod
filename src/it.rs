@@ -1798,11 +1798,11 @@ pub fn parse_midi_macros(header: &ItHeader, bytes: &[u8]) -> ItMidiMacros {
         let end = raw.iter().position(|&b| b == 0).unwrap_or(32);
         String::from_utf8_lossy(&raw[..end]).trim().to_string()
     };
-    for i in 0..16 {
-        macros.parameterised[i] = field(9 + i);
+    for (i, entry) in macros.parameterised.iter_mut().enumerate() {
+        *entry = field(9 + i);
     }
-    for i in 0..128 {
-        macros.fixed[i] = field(25 + i);
+    for (i, entry) in macros.fixed.iter_mut().enumerate() {
+        *entry = field(25 + i);
     }
     macros
 }

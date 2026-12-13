@@ -969,8 +969,13 @@ fn dump_pattern_rows(name: &str, pattern_idx: usize, row_lo: usize, row_hi: usiz
     eprintln!("[dump_pattern_rows:{name}] pattern {pattern_idx} rows {row_lo}..{row_hi}:");
     let pat = &patterns[pattern_idx];
     let nch = header.channels as usize;
-    for r in row_lo..row_hi.min(64) {
-        let row = &pat.rows[r];
+    for (r, row) in pat
+        .rows
+        .iter()
+        .enumerate()
+        .take(row_hi.min(64))
+        .skip(row_lo)
+    {
         let mut s = format!("  row {:02}: ", r);
         for (c, n) in row.iter().take(nch).enumerate() {
             s += &format!(

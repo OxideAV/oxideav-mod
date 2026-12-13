@@ -316,10 +316,9 @@ fn render_halluc_to_wav_with_per_row_diagnostics() {
             continue;
         }
         println!("--- order {} -> pattern {}", ord, pat_idx);
-        for r in 0..64 {
+        for (r, row) in patterns[pat_idx].rows[..64].iter().enumerate() {
             print!("row {:02}: ", r);
-            for ch in 0..header.channels as usize {
-                let n = patterns[pat_idx].rows[r][ch];
+            for n in &row[..header.channels as usize] {
                 print!(
                     "[per={:3} smp={:2} fx={:X}{:02X}] ",
                     n.period, n.sample, n.effect, n.effect_param
