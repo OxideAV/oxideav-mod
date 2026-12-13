@@ -4004,9 +4004,7 @@ pub mod tests {
         ]);
         push_second_sample(&mut st);
         // Route notes 49.. (map index 48..) to sample 1.
-        for i in 48..96 {
-            st.instruments[0].sample_map[i] = 1;
-        }
+        st.instruments[0].sample_map[48..96].fill(1);
         st.advance_tick(); // row 0 tick 0
         assert_eq!(st.channels[0].sample_in_instr, 0);
         assert_eq!(st.channels[0].volume, 64, "sample 0 default volume");
@@ -4059,9 +4057,7 @@ pub mod tests {
         let mut st = make_multi_row_xm_state(vec![(40, 0x00, 0x00), (60, 0x03, 0xFF)]);
         st.patterns[0].rows[1][0].instrument = 0;
         push_second_sample(&mut st);
-        for i in 48..96 {
-            st.instruments[0].sample_map[i] = 1;
-        }
+        st.instruments[0].sample_map[48..96].fill(1);
         walk_row(&mut st);
         st.advance_tick(); // row 1 tick 0
         assert_eq!(st.channels[0].sample_in_instr, 0);

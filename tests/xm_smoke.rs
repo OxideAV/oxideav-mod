@@ -273,13 +273,13 @@ fn parse_patterns_and_instruments_off_demuxed_packet() {
     assert_eq!(cell.volume, 0x40);
     assert_eq!(cell.volume_kind(), xm::XmVolume::SetVolume(0x30));
     // Remaining cells in row 0 are empty.
-    for ch in 1..4 {
-        assert_eq!(p0.rows[0][ch], xm::XmCell::default());
+    for &cell in &p0.rows[0][1..4] {
+        assert_eq!(cell, xm::XmCell::default());
     }
     // Later rows are all empty.
-    for row in 1..4 {
-        for ch in 0..4 {
-            assert_eq!(p0.rows[row][ch], xm::XmCell::default());
+    for row in &p0.rows[1..4] {
+        for &cell in &row[..4] {
+            assert_eq!(cell, xm::XmCell::default());
         }
     }
 

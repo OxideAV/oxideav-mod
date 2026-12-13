@@ -726,8 +726,8 @@ fn case_tuning(linear: bool) -> Case {
     fine.relative_note = 7;
     let mut ins = base_instrument();
     ins.samples.push(fine);
-    for n in 0..96 {
-        ins.sample_map[n] = if n >= 60 { 1 } else { 0 };
+    for (n, sample) in ins.sample_map.iter_mut().enumerate() {
+        *sample = if n >= 60 { 1 } else { 0 };
     }
     w.instruments = vec![ins];
     let mut p = XmWriterPattern::new(16);
@@ -1110,8 +1110,8 @@ fn case_keymap() -> Case {
         samples: vec![low, high],
         ..XmWriterInstrument::default()
     };
-    for n in 0..96 {
-        ins.sample_map[n] = if n >= 55 { 1 } else { 0 };
+    for (n, sample) in ins.sample_map.iter_mut().enumerate() {
+        *sample = if n >= 55 { 1 } else { 0 };
     }
     ins.sample_map[(C5 + 5 - 1) as usize] = 7; // out of range
     w.instruments = vec![ins];

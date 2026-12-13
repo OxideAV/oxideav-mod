@@ -490,8 +490,8 @@ fn cyber_diag_full_trace() {
             pat_idx
         );
         let pat_p = &patterns[pat_idx as usize];
-        for r in 0..64 {
-            for (c, n) in pat_p.rows[r].iter().enumerate() {
+        for (r, row) in pat_p.rows[..64].iter().enumerate() {
+            for (c, n) in row.iter().enumerate() {
                 if n.effect == 0 && n.effect_param != 0 {
                     println!(
                         "  pat{} row {:02} ch{}: per={:>3} smp={} arp x={} y={}",
@@ -510,8 +510,8 @@ fn cyber_diag_full_trace() {
     {
         println!("[cyber_diag] Pattern 1 channel-2 arpeggio rows (effect 0, non-zero param):");
         let pat = &patterns[1];
-        for r in 0..64 {
-            let n = pat.rows[r][2];
+        for (r, row) in pat.rows[..64].iter().enumerate() {
+            let n = row[2];
             if n.effect == 0 && n.effect_param != 0 {
                 println!(
                     "  pat1 row {:02} ch2: per={:>3} smp={} arp x={} y={}",
@@ -605,8 +605,7 @@ fn cyber_diag_full_trace() {
             "[cyber_diag] order {} -> pattern {}: rows 0..64",
             o, pat_idx
         );
-        for r in 0..64 {
-            let row = &pat.rows[r];
+        for (r, row) in pat.rows[..64].iter().enumerate() {
             let mut s = format!("  row {:02}: ", r);
             let mut interesting = false;
             for (c, n) in row.iter().take(nch).enumerate() {
