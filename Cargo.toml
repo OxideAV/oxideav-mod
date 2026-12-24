@@ -30,7 +30,7 @@ ureq = { version = "3", default-features = false, features = ["rustls"] }
 # oracle for per-row playback comparison. The crate gracefully skips
 # the test if the reference dylib isn't installed — there is no
 # compile-time link.
-dlsym = "0.0.2"
+dlsym = "0.2.1"
 
 # Render-throughput measurement (plain `main`, no bench harness):
 # `cargo bench --bench throughput`.
