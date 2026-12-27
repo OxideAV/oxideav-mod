@@ -66,7 +66,7 @@ differs.
 
 ```toml
 [dependencies]
-oxideav-core = "0.1"
+oxideav-core = "0.3"
 oxideav-mod = "0.0.11"
 ```
 
